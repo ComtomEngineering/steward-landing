@@ -19,6 +19,7 @@ describe("StripeClient", () => {
         create: jest.fn(() => ({})),
       })),
       confirmCardPayment: jest.fn(),
+      confirmCardSetup: jest.fn(),
       handleCardAction: jest.fn(),
     }));
   });
@@ -334,6 +335,36 @@ describe("StripeClient", () => {
       expect(body.paymentIntentId).toBe("pi_test_123");
       expect(body.timestamp).toBeDefined();
       expect(body.userAgent).toBeDefined();
+    });
+  });
+
+  describe("Card Setup Confirmation", () => {
+    it("should confirm SetupIntent with confirmCardSetup and return setupIntent", async () => {
+      const setupIntent = { id: "seti_test_123", status: "succeeded" };
+      const confirmCardSetup = jest.fn().mockResolvedValueOnce({ setupIntent });
+      window.Stripe = jest.fn(() => ({
+        elements: jest.fn(() => ({
+          create: jest.fn(() => ({ mount: jest.fn(), unmount: jest.fn() })),
+        })),
+        confirmCardSetup,
+      }));
+      await stripeClient.init();
+      document.body.innerHTML = '<div id="card-element"></div>';
+      stripeClient.mountCardElement("card-element");
+
+      const result = await stripeClient.confirmCardPayment("seti_test_secret_123", {
+        email: "test@example.com",
+      });
+
+      expect(confirmCardSetup).toHaveBeenCalledWith(
+        "seti_test_secret_123",
+        expect.objectContaining({
+          payment_method: expect.objectContaining({
+            billing_details: { email: "test@example.com" },
+          }),
+        }),
+      );
+      expect(result).toEqual(setupIntent);
     });
   });
 

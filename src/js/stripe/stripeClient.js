@@ -249,7 +249,7 @@ class StripeClient {
     }
 
     try {
-      const result = await this.stripe.confirmCardPayment(clientSecret, {
+      const result = await this.stripe.confirmCardSetup(clientSecret, {
         payment_method: {
           card: this.cardElement,
           billing_details: billingDetails,
@@ -260,7 +260,7 @@ class StripeClient {
         throw new Error(result.error.message);
       }
 
-      return result.paymentIntent;
+      return result.setupIntent;
     } catch (error) {
       console.error("Payment confirmation failed:", error);
       throw error;
