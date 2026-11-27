@@ -10,7 +10,7 @@ const StripeConfig = {
     (typeof process !== "undefined" &&
       process.env &&
       process.env.STRIPE_PUBLISHABLE_KEY) ||
-    "pk_test_51TPn8BCedfJbvsUYWmp560FZsoKAmr5T0aUXy2UJaO4883rATyB5zfOvtz7mKO8cyjD6vdtixHBI17zL8fbkX6pM00v9HXuHOG",
+    "pk_live_51TPn7gCip9nSziNl5LdiooqYRfoYdZTHWTskYuJZCGKjiTcP0zS9WboL0BtZv6bxpAqT3Dctk13p1gynjIRhxsTF00eFMv2pGt",
 
   // API Endpoints
   endpoints: {
