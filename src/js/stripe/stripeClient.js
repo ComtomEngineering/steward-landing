@@ -306,19 +306,32 @@ class StripeClient {
     }
 
     try {
+      let detectedTimezone = null;
+      try {
+        detectedTimezone =
+          Intl.DateTimeFormat().resolvedOptions().timeZone || null;
+      } catch (_err) {
+        detectedTimezone = null;
+      }
+
+      const payload = {
+        email,
+        plan,
+        billingPeriod,
+        paymentIntentId,
+        timestamp: new Date().toISOString(),
+        userAgent: navigator.userAgent,
+      };
+      if (detectedTimezone) {
+        payload.metadata = { timezone: detectedTimezone };
+      }
+
       const response = await fetch(this.baseUrl + "/api/complete-signup", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          email,
-          plan,
-          billingPeriod,
-          paymentIntentId,
-          timestamp: new Date().toISOString(),
-          userAgent: navigator.userAgent,
-        }),
+        body: JSON.stringify(payload),
       });
 
       if (!response.ok) {

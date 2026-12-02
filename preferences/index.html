@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Customize your Steward briefing — topics, depth, delivery time, and schedule."
+        />
+        <title>Manage Preferences — Steward</title>
+        <link rel="icon" href="../imgs/logo.svg" type="image/svg+xml" />
+        <link rel="icon" href="../favicon.ico" sizes="any" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --primary-purple: #7c3aed;
+                --deep-purple: #5b21b6;
+                --soft-lavender: #ede9fe;
+                --bg-white: #ffffff;
+                --bg-off-white: #fafafa;
+                --text-primary: #1f2937;
+                --text-secondary: #6b7280;
+                --border: #e5e7eb;
+                --radius-sm: 8px;
+                --radius-md: 12px;
+                --radius-lg: 16px;
+                --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.06);
+            }
+
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                font-family: "Inter", system-ui, -apple-system, sans-serif;
+                color: var(--text-primary);
+                background: var(--bg-off-white);
+                line-height: 1.5;
+                min-height: 100vh;
+                -webkit-font-smoothing: antialiased;
+            }
+
+            .topbar {
+                background: var(--bg-white);
+                border-bottom: 1px solid var(--border);
+                padding: 16px 24px;
+            }
+
+            .topbar-inner {
+                max-width: 760px;
+                margin: 0 auto;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                text-decoration: none;
+                color: var(--text-primary);
+                font-weight: 700;
+                font-size: 18px;
+            }
+
+            .back-link {
+                color: var(--text-secondary);
+                text-decoration: none;
+                font-size: 14px;
+                font-weight: 500;
+            }
+
+            .back-link:hover {
+                color: var(--primary-purple);
+            }
+
+            main {
+                max-width: 760px;
+                margin: 40px auto 64px;
+                padding: 0 20px;
+            }
+
+            .card {
+                background: var(--bg-white);
+                border: 1px solid var(--border);
+                border-radius: var(--radius-lg);
+                padding: 32px;
+                box-shadow: var(--shadow-md);
+            }
+
+            h1 {
+                font-size: 28px;
+                font-weight: 800;
+                letter-spacing: -0.02em;
+                margin-bottom: 8px;
+            }
+
+            .subtitle {
+                color: var(--text-secondary);
+                font-size: 15px;
+                margin-bottom: 24px;
+            }
+
+            .account-bar {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 14px 16px;
+                background: var(--bg-off-white);
+                border: 1px solid var(--border);
+                border-radius: var(--radius-md);
+                margin-bottom: 28px;
+                font-size: 14px;
+            }
+
+            .plan-badge {
+                display: inline-block;
+                background: var(--soft-lavender);
+                color: var(--deep-purple);
+                font-weight: 600;
+                font-size: 12px;
+                padding: 4px 10px;
+                border-radius: 999px;
+            }
+
+            .section {
+                margin-bottom: 28px;
+            }
+
+            .section-label {
+                display: block;
+                font-size: 15px;
+                font-weight: 700;
+                margin-bottom: 4px;
+            }
+
+            .section-help {
+                font-size: 13px;
+                color: var(--text-secondary);
+                margin-bottom: 12px;
+            }
+
+            .topics-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+                gap: 10px;
+            }
+
+            .topic-card {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                padding: 12px 14px;
+                border: 1.5px solid var(--border);
+                border-radius: var(--radius-md);
+                cursor: pointer;
+                transition: border-color 150ms ease, background 150ms ease;
+            }
+
+            .topic-card input {
+                position: absolute;
+                top: 12px;
+                right: 12px;
+                accent-color: var(--primary-purple);
+                width: 16px;
+                height: 16px;
+            }
+
+            .topic-card.selected {
+                border-color: var(--primary-purple);
+                background: #faf5ff;
+            }
+
+            .topic-title {
+                font-size: 14px;
+                font-weight: 600;
+                padding-right: 22px;
+            }
+
+            .topic-desc {
+                font-size: 12px;
+                color: var(--text-secondary);
+                line-height: 1.4;
+            }
+
+            .depth-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: 12px;
+            }
+
+            .depth-card {
+                display: flex;
+                gap: 12px;
+                align-items: flex-start;
+                padding: 14px 16px;
+                border: 1.5px solid var(--border);
+                border-radius: var(--radius-md);
+                cursor: pointer;
+            }
+
+            .depth-card:has(input:checked) {
+                border-color: var(--primary-purple);
+                background: #faf5ff;
+            }
+
+            .depth-card input {
+                margin-top: 3px;
+                accent-color: var(--primary-purple);
+            }
+
+            .depth-title {
+                display: block;
+                font-weight: 600;
+                font-size: 14px;
+                margin-bottom: 2px;
+            }
+
+            .depth-desc {
+                display: block;
+                font-size: 12px;
+                color: var(--text-secondary);
+            }
+
+            .schedule-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 14px;
+            }
+
+            .field-label {
+                display: block;
+                font-size: 13px;
+                font-weight: 600;
+                margin-bottom: 6px;
+            }
+
+            input[type="email"],
+            select {
+                width: 100%;
+                padding: 10px 12px;
+                font-size: 14px;
+                font-family: inherit;
+                color: var(--text-primary);
+                background: var(--bg-white);
+                border: 1.5px solid var(--border);
+                border-radius: var(--radius-sm);
+            }
+
+            input[type="email"]:focus,
+            select:focus {
+                outline: none;
+                border-color: var(--primary-purple);
+                box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+            }
+
+            .toggle-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                padding: 14px 16px;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-md);
+                background: var(--bg-off-white);
+                margin-top: 16px;
+            }
+
+            .switch {
+                position: relative;
+                display: inline-block;
+                width: 46px;
+                height: 26px;
+                flex-shrink: 0;
+            }
+
+            .switch input {
+                opacity: 0;
+                width: 0;
+                height: 0;
+            }
+
+            .slider {
+                position: absolute;
+                cursor: pointer;
+                inset: 0;
+                background-color: #d1d5db;
+                transition: 200ms;
+                border-radius: 999px;
+            }
+
+            .slider::before {
+                position: absolute;
+                content: "";
+                height: 20px;
+                width: 20px;
+                left: 3px;
+                bottom: 3px;
+                background-color: white;
+                transition: 200ms;
+                border-radius: 50%;
+            }
+
+            .switch input:checked + .slider {
+                background-color: var(--primary-purple);
+            }
+
+            .switch input:checked + .slider::before {
+                transform: translateX(20px);
+            }
+
+            .btn-primary {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                background: var(--primary-purple);
+                color: #ffffff;
+                font-family: inherit;
+                font-size: 15px;
+                font-weight: 600;
+                border: none;
+                border-radius: var(--radius-sm);
+                padding: 12px 24px;
+                cursor: pointer;
+                transition: background 150ms ease;
+            }
+
+            .btn-primary:hover {
+                background: var(--deep-purple);
+            }
+
+            .btn-primary:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+
+            .status-banner {
+                padding: 12px 14px;
+                border-radius: var(--radius-sm);
+                font-size: 14px;
+                margin-bottom: 18px;
+                display: none;
+            }
+
+            .status-success {
+                background: #ecfdf5;
+                color: #065f46;
+                border: 1px solid #a7f3d0;
+            }
+
+            .status-error {
+                background: #fef2f2;
+                color: #991b1b;
+                border: 1px solid #fecaca;
+            }
+
+            .loading-box {
+                text-align: center;
+                padding: 40px 20px;
+                color: var(--text-secondary);
+                display: none;
+            }
+
+            .request-row {
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .request-row input {
+                flex: 1 1 240px;
+            }
+
+            @media (max-width: 560px) {
+                .card {
+                    padding: 22px 18px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="topbar-inner">
+                <a href="../" class="brand">
+                    <img
+                        src="../imgs/logo.svg"
+                        alt="Steward"
+                        width="32"
+                        height="32"
+                    />
+                    <span>Steward</span>
+                </a>
+                <a href="../" class="back-link">← Back to Steward</a>
+            </div>
+        </header>
+
+        <main>
+            <div class="card">
+                <div id="prefs-loading" class="loading-box" hidden>
+                    Loading your briefing preferences…
+                </div>
+
+                <!-- View 1: Request magic link -->
+                <section id="request-link-section" hidden>
+                    <h1>Manage Your Briefing</h1>
+                    <p class="subtitle">
+                        Enter your subscriber email and we'll send you a
+                        personal link to configure your topics, reading depth,
+                        and preferred delivery time.
+                    </p>
+                    <div
+                        id="request-status"
+                        class="status-banner"
+                        role="status"
+                        hidden
+                    ></div>
+                    <form id="request-link-form">
+                        <label
+                            for="request-email-input"
+                            class="field-label"
+                            >Subscriber Email</label
+                        >
+                        <div class="request-row">
+                            <input
+                                id="request-email-input"
+                                type="email"
+                                required
+                                placeholder="you@company.com"
+                                autocomplete="email"
+                            />
+                            <button
+                                id="request-link-btn"
+                                type="submit"
+                                class="btn-primary"
+                            >
+                                Send Preferences Link
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- View 2: Authenticated preferences editor -->
+                <section id="prefs-editor-section" hidden>
+                    <h1>Briefing Preferences</h1>
+                    <p class="subtitle">
+                        Choose your topics, reading depth, and delivery
+                        schedule. You're in control.
+                    </p>
+
+                    <div class="account-bar">
+                        <div>
+                            <strong>Account:</strong>
+                            <span id="account-email"></span>
+                        </div>
+                        <span id="account-plan-badge" class="plan-badge"
+                            >Daily Briefing</span
+                        >
+                    </div>
+
+                    <div
+                        id="editor-status"
+                        class="status-banner"
+                        role="status"
+                        hidden
+                    ></div>
+
+                    <form id="prefs-form">
+                        <div class="section">
+                            <span class="section-label">Topics</span>
+                            <p class="section-help">
+                                Pick one or more tech categories to include in
+                                your briefing.
+                            </p>
+                            <div id="topics-grid" class="topics-grid"></div>
+                        </div>
+
+                        <div class="section">
+                            <span class="section-label">Reading Depth</span>
+                            <p class="section-help">
+                                Switch between a fast headline scan or deeper
+                                summaries with full discussion links.
+                            </p>
+                            <div class="depth-grid">
+                                <label class="depth-card">
+                                    <input
+                                        type="radio"
+                                        name="depth"
+                                        value="quick_scan"
+                                    />
+                                    <span>
+                                        <span class="depth-title"
+                                            >Quick Scan</span
+                                        >
+                                        <span class="depth-desc"
+                                            >Compact cards · 5 daily / 7 weekly
+                                            stories · 2-sentence summaries</span
+                                        >
+                                    </span>
+                                </label>
+                                <label class="depth-card">
+                                    <input
+                                        type="radio"
+                                        name="depth"
+                                        value="deep_dive"
+                                        checked
+                                    />
+                                    <span>
+                                        <span class="depth-title"
+                                            >Deep Dive</span
+                                        >
+                                        <span class="depth-desc"
+                                            >Full context · 10 daily / 15 weekly
+                                            stories · 5-sentence summaries &amp;
+                                            HN links</span
+                                        >
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <span class="section-label">Delivery Schedule</span>
+                            <p class="section-help">
+                                Pick the local time you want Steward to arrive
+                                in your inbox.
+                            </p>
+                            <div class="schedule-grid">
+                                <div>
+                                    <label
+                                        for="preferred-hour-select"
+                                        class="field-label"
+                                        >Preferred Time</label
+                                    >
+                                    <select id="preferred-hour-select"></select>
+                                </div>
+                                <div>
+                                    <label
+                                        for="timezone-select"
+                                        class="field-label"
+                                        >Timezone</label
+                                    >
+                                    <select id="timezone-select"></select>
+                                </div>
+                            </div>
+
+                            <!-- Daily-only toggle (hidden for weekly accounts) -->
+                            <div
+                                id="weekdays-only-section"
+                                class="toggle-row"
+                            >
+                                <div>
+                                    <label
+                                        for="weekdays-only-toggle"
+                                        class="field-label"
+                                        style="margin-bottom: 2px"
+                                        >Weekdays only (Mon–Fri)</label
+                                    >
+                                    <p
+                                        class="section-help"
+                                        style="margin-bottom: 0"
+                                    >
+                                        Off: receive every day (Mon–Sun). On:
+                                        skip Saturday and Sunday.
+                                    </p>
+                                </div>
+                                <label class="switch">
+                                    <input
+                                        id="weekdays-only-toggle"
+                                        type="checkbox"
+                                    />
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <!-- Weekly-only delivery day picker (hidden for daily accounts) -->
+                            <div
+                                id="weekly-day-section"
+                                style="margin-top: 16px"
+                                hidden
+                            >
+                                <label
+                                    for="weekly-day-select"
+                                    class="field-label"
+                                    >Weekly Delivery Day</label
+                                >
+                                <select id="weekly-day-select">
+                                    <option value="0">Monday</option>
+                                    <option value="1">Tuesday</option>
+                                    <option value="2">Wednesday</option>
+                                    <option value="3">Thursday</option>
+                                    <option value="4">Friday</option>
+                                    <option value="5">Saturday</option>
+                                    <option value="6">Sunday</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button
+                            id="save-prefs-btn"
+                            type="submit"
+                            class="btn-primary"
+                        >
+                            Save Preferences
+                        </button>
+                    </form>
+                </section>
+            </div>
+        </main>
+
+        <script src="../src/js/stripe/config.js"></script>
+        <script src="../src/js/preferences.js"></script>
+    </body>
+</html>

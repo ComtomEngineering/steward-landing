@@ -1762,7 +1762,7 @@
                                     >
                                         <polyline points="20 6 9 17 4 12" />
                                     </svg>
-                                    Top 20 stories summarized
+                                    Top 7–15 stories (Quick Scan or Deep Dive)
                                 </li>
                                 <li>
                                     <svg
@@ -1773,7 +1773,7 @@
                                     >
                                         <polyline points="20 6 9 17 4 12" />
                                     </svg>
-                                    Topic filtering
+                                    Choose from 7 curated tech topics
                                 </li>
                                 <li>
                                     <svg
@@ -1784,7 +1784,7 @@
                                     >
                                         <polyline points="20 6 9 17 4 12" />
                                     </svg>
-                                    Mobile optimized
+                                    Preferred day, time &amp; timezone
                                 </li>
                             </ul>
                             <button
@@ -1817,7 +1817,7 @@
                                     >
                                         <polyline points="20 6 9 17 4 12" />
                                     </svg>
-                                    Daily briefings (5x/week)
+                                    Daily briefings (every day or weekdays only)
                                 </li>
                                 <li>
                                     <svg
@@ -1828,7 +1828,7 @@
                                     >
                                         <polyline points="20 6 9 17 4 12" />
                                     </svg>
-                                    Unlimited story access
+                                    Quick Scan or Deep Dive summaries
                                 </li>
                                 <li>
                                     <svg
@@ -1839,7 +1839,7 @@
                                     >
                                         <polyline points="20 6 9 17 4 12" />
                                     </svg>
-                                    Advanced AI filtering
+                                    Choose from 7 curated tech topics
                                 </li>
                                 <li>
                                     <svg
@@ -1850,7 +1850,7 @@
                                     >
                                         <polyline points="20 6 9 17 4 12" />
                                     </svg>
-                                    Priority support
+                                    Preferred delivery time &amp; timezone
                                 </li>
                                 <li>
                                     <svg
@@ -2106,6 +2106,7 @@
                     <nav class="footer-nav" aria-label="Footer navigation">
                         <a href="#features">Features</a>
                         <a href="#pricing">Pricing</a>
+                        <a href="preferences/">Manage Preferences</a>
                         <a href="https://medium.com/@AISteward">Blog</a>
                         <a href="#" class="legal-link" data-modal="privacy"
                             >Privacy</a
@@ -2216,7 +2217,9 @@
 
                 window.addEventListener("signupSuccess", (event) => {
                     const email = event.detail.email;
-                    modalMessage.innerHTML = `Welcome! Your subscription is active. Check your email for next steps.<br><br><small>Confirmation sent to <strong>${email}</strong></small>`;
+                    const prefsUrl =
+                        event.detail.preferencesUrl || "preferences/";
+                    modalMessage.innerHTML = `Welcome! Your subscription is active. Check your email for next steps.<br><br><small>Confirmation sent to <strong>${email}</strong></small><br><br><a href="${prefsUrl}" class="btn btn-primary" style="display:inline-block;margin-top:4px;text-decoration:none;">Customize Your Briefing →</a>`;
                     successModal.classList.add("active");
                 });
 

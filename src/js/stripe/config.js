@@ -18,6 +18,8 @@ const StripeConfig = {
     completeSignup: "/api/complete-signup",
     validateCoupon: "/api/validate-coupon",
     retrieveSubscription: "/api/subscription",
+    preferences: "/api/preferences",
+    requestPreferencesLink: "/api/preferences/request-link",
   },
 
   // baseUrl: "http://localhost:8000",
@@ -33,12 +35,12 @@ const StripeConfig = {
       id: "weekly",
       name: "Weekly Digest",
       description:
-        "Perfect for staying current with a weekly roundup of the most important AI developments.",
+        "Perfect for staying current with a weekly roundup of the most important tech and AI developments.",
       features: [
-        "One weekly briefing",
-        "Top 20 stories summarized",
-        "Topic filtering",
-        "Mobile optimized",
+        "One weekly briefing on your chosen day",
+        "7–15 top stories (Quick Scan or Deep Dive)",
+        "Choose from 7 curated tech topics",
+        "Preferred delivery time & timezone",
       ],
       pricing: {
         monthly: {
@@ -64,13 +66,13 @@ const StripeConfig = {
       id: "daily",
       name: "Daily Briefing",
       description:
-        "Stay ahead with daily AI news curated specifically for your interests and schedule.",
+        "Stay ahead with daily tech & AI news curated specifically for your topics, depth, and schedule.",
       features: [
-        "Daily briefings (5x/week)",
-        "Unlimited story access",
-        "Advanced AI filtering",
+        "Daily briefings (every day or weekdays only)",
+        "Quick Scan or Deep Dive summaries",
+        "Choose from 7 curated tech topics",
+        "Preferred delivery time & timezone",
         "Priority support",
-        "Archive access",
       ],
       pricing: {
         monthly: {
