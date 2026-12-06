@@ -94,7 +94,7 @@
                 gap: 24px;
             }
 
-            .topbar-nav a {
+            .topbar-nav a:not(.btn) {
                 color: var(--text-secondary);
                 text-decoration: none;
                 font-size: 0.9375rem;
@@ -102,7 +102,7 @@
                 transition: color var(--transition-fast);
             }
 
-            .topbar-nav a:hover,
+            .topbar-nav a:not(.btn):hover,
             .topbar-nav a.active {
                 color: var(--primary-purple);
             }
