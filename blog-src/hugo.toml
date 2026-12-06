@@ -1,0 +1,12 @@
+baseURL = "https://steward.comtom.engineering/blog/"
+locale = "en-US"
+title = "Steward Blog"
+publishDir = "../blog"
+disableKinds = ["taxonomy", "term", "sitemap", "404", "section"]
+
+[params]
+description = "Product updates, engineering notes, and news from Steward — your AI-curated tech briefing."
+mainSite = "https://steward.comtom.engineering/"
+
+[permalinks]
+posts = "/:slug/"

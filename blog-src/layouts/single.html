@@ -1,0 +1,28 @@
+{{ define "main" }}
+<main>
+    <div class="container article-wrap">
+        <a href="/blog/" class="back-link">&larr; Back to all articles</a>
+        <article class="article-card">
+            <header class="article-header">
+                <div class="post-meta">
+                    {{ with .Params.tag }}<span class="badge">{{ . }}</span>{{ end }}
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+                    <span>&middot;</span>
+                    <span>{{ .ReadingTime }} min read</span>
+                </div>
+                <h1>{{ .Title }}</h1>
+                {{ with .Description }}<p class="article-subtitle">{{ . }}</p>{{ end }}
+            </header>
+            <div class="prose">
+                {{ .Content }}
+            </div>
+        </article>
+
+        <section class="article-cta">
+            <h2>Try Steward free for 7 days</h2>
+            <p>Get one focused tech briefing in your inbox — daily or weekly, tuned to your topics and schedule.</p>
+            <a href="/#pricing" class="btn btn-primary">Start Your 7-Day Trial</a>
+        </section>
+    </div>
+</main>
+{{ end }}

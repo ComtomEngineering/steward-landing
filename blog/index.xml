@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Steward Blog</title>
+		<link>https://steward.comtom.engineering/blog/</link>
+		<description>Recent content on Steward Blog</description>
+		<generator>Hugo</generator>
+		<language>en-US</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 24 Nov 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://steward.comtom.engineering/blog/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Our Black Friday Offer: Start Your 7-Day Free Trial</title>
+				<link>https://steward.comtom.engineering/blog/black-friday-offer/</link>
+				<pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+				<guid>https://steward.comtom.engineering/blog/black-friday-offer/</guid>
+				<description>&lt;p&gt;Black Friday usually means another wave of noisy promos fighting for your attention. We&amp;rsquo;d rather give you something quieter — and save you hours every week in the process.&lt;/p&gt;&#xA;&lt;p&gt;For our &lt;strong&gt;Black Friday offer&lt;/strong&gt;, new subscribers can jump in with a &lt;strong&gt;7-day free trial&lt;/strong&gt; of Steward. Try the full experience in your own inbox for a whole week before committing to a plan.&lt;/p&gt;&#xA;&lt;h2 id=&#34;whats-included-in-your-7-day-trial&#34;&gt;What&amp;rsquo;s included in your 7-day trial&lt;/h2&gt;&#xA;&lt;p&gt;During your 7-day trial, nothing is locked away:&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Expanding Steward: Seven Curated Tech Categories</title>
+				<link>https://steward.comtom.engineering/blog/more-categories/</link>
+				<pubDate>Tue, 27 Oct 2026 00:00:00 +0000</pubDate>
+				<guid>https://steward.comtom.engineering/blog/more-categories/</guid>
+				<description>&lt;p&gt;When we launched Steward in September, we started with a tight focus on AI news. Since then, the top request from subscribers has been the same: &lt;em&gt;&amp;ldquo;Can Steward cover the rest of what I care about in tech?&amp;rdquo;&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;Starting today, you can tailor your briefing across &lt;strong&gt;seven curated categories&lt;/strong&gt;:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;AI &amp;amp; Machine Learning&lt;/strong&gt; — LLMs, foundation models, agents, training, inference, and ML research.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Systems &amp;amp; Infrastructure&lt;/strong&gt; — Linux, databases, Rust/C++, compilers, distributed systems, and networking.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Security &amp;amp; Privacy&lt;/strong&gt; — Vulnerabilities, CVEs, cryptography, privacy, and reverse engineering.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;DevTools &amp;amp; Engineering&lt;/strong&gt; — Developer tooling, languages, testing, CI/CD, observability, and architecture.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Web &amp;amp; Frontend&lt;/strong&gt; — Browsers, CSS, JavaScript/TypeScript, WebGPU, standards, and performance.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Startups &amp;amp; Business&lt;/strong&gt; — Founders, SaaS, bootstrapping, product launches, pricing, and industry strategy.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Science &amp;amp; Hardware&lt;/strong&gt; — Physics, biology, space, semiconductors, robotics, energy, and mathematics.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;pick-your-mix-plus-your-reading-depth&#34;&gt;Pick your mix, plus your reading depth&lt;/h2&gt;&#xA;&lt;p&gt;Every subscriber can pick one category or combine several — Steward balances your briefing around your selection. Along with the new topics, you can also switch between two reading modes:&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Introducing Steward: Your AI-Curated News Briefing</title>
+				<link>https://steward.comtom.engineering/blog/launching-steward/</link>
+				<pubDate>Mon, 14 Sep 2026 00:00:00 +0000</pubDate>
+				<guid>https://steward.comtom.engineering/blog/launching-steward/</guid>
+				<description>&lt;p&gt;Today we&amp;rsquo;re launching &lt;a href=&#34;https://steward.comtom.engineering/blog/&#34;&gt;Steward&lt;/a&gt; — an AI-curated news briefing designed to help you stay informed without losing hours every week to tabs, newsletters, and social feeds.&lt;/p&gt;&#xA;&lt;h2 id=&#34;why-we-built-steward&#34;&gt;Why we built Steward&lt;/h2&gt;&#xA;&lt;p&gt;Keeping up with fast-moving technology used to mean checking half a dozen sites before breakfast, bookmarking twenty links you never have time to open, and still feeling like you missed what actually mattered.&lt;/p&gt;&#xA;&lt;p&gt;We wanted the opposite: one calm, high-signal briefing that arrives when you want it, summarizes the stories worth your attention, and lets you get back to your day.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Product updates, engineering notes, and news from Steward — your AI-curated tech briefing."
+        />
+        <title>Steward Blog — Steward</title>
+        <link rel="icon" href="/imgs/logo.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="alternate" type="application/rss+xml" title="Steward Blog" href="/blog/index.xml" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --primary-purple: #7c3aed;
+                --deep-purple: #5b21b6;
+                --light-purple: #a78bfa;
+                --soft-lavender: #ede9fe;
+                --accent-pink: #ec4899;
+                --bg-white: #ffffff;
+                --bg-off-white: #fafafa;
+                --text-primary: #1f2937;
+                --text-secondary: #6b7280;
+                --border: #e5e7eb;
+                --gray-400: #9ca3af;
+                --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+                --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+                --radius-sm: 8px;
+                --radius-md: 12px;
+                --radius-lg: 16px;
+                --transition-fast: 200ms ease;
+            }
+
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                font-family: "Inter", system-ui, -apple-system, sans-serif;
+                font-size: 16px;
+                line-height: 1.6;
+                color: var(--text-primary);
+                background: var(--bg-off-white);
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                -webkit-font-smoothing: antialiased;
+            }
+
+            .container {
+                max-width: 1040px;
+                margin: 0 auto;
+                padding: 0 24px;
+            }
+
+             
+            .topbar {
+                background: var(--bg-white);
+                border-bottom: 1px solid var(--border);
+                padding: 16px 0;
+            }
+
+            .topbar-inner {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                text-decoration: none;
+                color: var(--text-primary);
+                font-weight: 700;
+                font-size: 1.125rem;
+            }
+
+            .topbar-nav {
+                display: flex;
+                align-items: center;
+                gap: 24px;
+            }
+
+            .topbar-nav a {
+                color: var(--text-secondary);
+                text-decoration: none;
+                font-size: 0.9375rem;
+                font-weight: 500;
+                transition: color var(--transition-fast);
+            }
+
+            .topbar-nav a:hover,
+            .topbar-nav a.active {
+                color: var(--primary-purple);
+            }
+
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                padding: 10px 20px;
+                font-size: 0.9375rem;
+                font-weight: 600;
+                border-radius: var(--radius-sm);
+                text-decoration: none;
+                transition: all var(--transition-fast);
+            }
+
+            .btn-primary {
+                background: linear-gradient(135deg, var(--accent-pink) 0%, var(--primary-purple) 100%);
+                color: #ffffff;
+                box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+            }
+
+            .btn-primary:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 6px 18px rgba(124, 58, 237, 0.4);
+                filter: brightness(1.04);
+                color: #ffffff;
+            }
+
+             
+            .blog-hero {
+                background: linear-gradient(135deg, var(--deep-purple) 0%, var(--primary-purple) 55%, #8b5cf6 100%);
+                position: relative;
+                overflow: hidden;
+                padding: 72px 0;
+                text-align: center;
+            }
+
+            .blog-hero::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background:
+                    radial-gradient(ellipse at 25% 20%, rgba(167, 139, 250, 0.35) 0%, transparent 55%),
+                    radial-gradient(ellipse at 75% 85%, rgba(236, 72, 153, 0.28) 0%, transparent 55%);
+                pointer-events: none;
+            }
+
+            .blog-hero-content {
+                position: relative;
+                z-index: 1;
+                max-width: 680px;
+                margin: 0 auto;
+                padding: 0 24px;
+            }
+
+            .blog-hero .eyebrow {
+                display: inline-block;
+                font-size: 0.8125rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                color: var(--soft-lavender);
+                margin-bottom: 12px;
+            }
+
+            .blog-hero h1 {
+                font-size: clamp(2.125rem, 5vw, 3.25rem);
+                font-weight: 900;
+                line-height: 1.15;
+                margin-bottom: 16px;
+                background: linear-gradient(135deg, #ffffff 0%, #ede9fe 55%, #f9a8d4 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .blog-hero p {
+                color: rgba(255, 255, 255, 0.88);
+                font-size: 1.125rem;
+                line-height: 1.6;
+            }
+
+             
+            main {
+                flex: 1;
+                padding: 56px 0 80px;
+            }
+
+             
+            .posts-list {
+                display: grid;
+                gap: 24px;
+                max-width: 760px;
+                margin: 0 auto;
+            }
+
+            .post-card {
+                background: var(--bg-white);
+                border: 1px solid var(--border);
+                border-radius: var(--radius-lg);
+                padding: 32px;
+                box-shadow: var(--shadow-sm);
+                transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+            }
+
+            .post-card:hover {
+                transform: translateY(-2px);
+                box-shadow: var(--shadow-md);
+                border-color: var(--light-purple);
+            }
+
+            .post-meta {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 12px;
+                font-size: 0.875rem;
+                color: var(--text-secondary);
+                margin-bottom: 12px;
+            }
+
+            .badge {
+                display: inline-block;
+                background: var(--soft-lavender);
+                color: var(--deep-purple);
+                font-size: 0.75rem;
+                font-weight: 600;
+                padding: 3px 10px;
+                border-radius: 999px;
+            }
+
+            .post-card h2 {
+                font-size: 1.5rem;
+                font-weight: 800;
+                letter-spacing: -0.02em;
+                line-height: 1.3;
+                margin-bottom: 10px;
+            }
+
+            .post-card h2 a {
+                color: var(--text-primary);
+                text-decoration: none;
+            }
+
+            .post-card h2 a:hover {
+                color: var(--primary-purple);
+            }
+
+            .post-excerpt {
+                color: var(--text-secondary);
+                margin-bottom: 18px;
+                line-height: 1.65;
+            }
+
+            .read-more {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                color: var(--primary-purple);
+                font-weight: 600;
+                font-size: 0.9375rem;
+                text-decoration: none;
+            }
+
+            .read-more:hover {
+                color: var(--deep-purple);
+            }
+
+             
+            .article-wrap {
+                max-width: 760px;
+                margin: 0 auto;
+            }
+
+            .back-link {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                color: var(--text-secondary);
+                text-decoration: none;
+                font-size: 0.9375rem;
+                font-weight: 500;
+                margin-bottom: 24px;
+            }
+
+            .back-link:hover {
+                color: var(--primary-purple);
+            }
+
+            .article-card {
+                background: var(--bg-white);
+                border: 1px solid var(--border);
+                border-radius: var(--radius-lg);
+                padding: 48px;
+                box-shadow: var(--shadow-md);
+            }
+
+            .article-header {
+                margin-bottom: 32px;
+                padding-bottom: 24px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .article-header h1 {
+                font-size: clamp(1.75rem, 4vw, 2.375rem);
+                font-weight: 800;
+                letter-spacing: -0.025em;
+                line-height: 1.2;
+                margin-bottom: 14px;
+            }
+
+            .article-subtitle {
+                font-size: 1.0625rem;
+                color: var(--text-secondary);
+                line-height: 1.6;
+            }
+
+            .prose {
+                font-size: 1.03125rem;
+                line-height: 1.75;
+                color: var(--text-primary);
+            }
+
+            .prose h2 {
+                font-size: 1.375rem;
+                font-weight: 700;
+                letter-spacing: -0.015em;
+                margin: 32px 0 12px;
+                color: var(--text-primary);
+            }
+
+            .prose h3 {
+                font-size: 1.125rem;
+                font-weight: 700;
+                margin: 24px 0 8px;
+            }
+
+            .prose p {
+                margin-bottom: 18px;
+            }
+
+            .prose ul,
+            .prose ol {
+                margin: 0 0 20px 24px;
+            }
+
+            .prose li {
+                margin-bottom: 8px;
+            }
+
+            .prose a {
+                color: var(--primary-purple);
+                text-decoration: underline;
+                text-underline-offset: 3px;
+            }
+
+            .prose a:hover {
+                color: var(--deep-purple);
+            }
+
+            .prose blockquote {
+                border-left: 3px solid var(--primary-purple);
+                background: #faf5ff;
+                padding: 14px 20px;
+                border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+                margin: 24px 0;
+                color: var(--text-primary);
+            }
+
+            .prose blockquote p:last-child {
+                margin-bottom: 0;
+            }
+
+             
+            .article-cta {
+                margin-top: 32px;
+                background: linear-gradient(135deg, var(--deep-purple) 0%, var(--primary-purple) 60%, #8b5cf6 100%);
+                color: #ffffff;
+                border-radius: var(--radius-lg);
+                padding: 36px;
+                text-align: center;
+            }
+
+            .article-cta h2 {
+                font-size: 1.5rem;
+                font-weight: 800;
+                margin-bottom: 10px;
+            }
+
+            .article-cta p {
+                color: rgba(255, 255, 255, 0.88);
+                margin-bottom: 22px;
+                max-width: 520px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+             
+            footer {
+                background: var(--text-primary);
+                padding: 56px 0 32px;
+                margin-top: auto;
+            }
+
+            .footer-content {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 28px;
+                margin-bottom: 40px;
+            }
+
+            .footer-logo {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                text-decoration: none;
+            }
+
+            .footer-logo span {
+                font-size: 1.25rem;
+                font-weight: 700;
+                color: #ffffff;
+            }
+
+            .footer-nav {
+                display: flex;
+                gap: 28px;
+                flex-wrap: wrap;
+            }
+
+            .footer-nav a {
+                font-size: 0.9375rem;
+                color: var(--gray-400);
+                text-decoration: none;
+                transition: color var(--transition-fast);
+            }
+
+            .footer-nav a:hover {
+                color: #ffffff;
+            }
+
+            .social-links {
+                display: flex;
+                gap: 14px;
+            }
+
+            .social-links a {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.1);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all var(--transition-fast);
+            }
+
+            .social-links a:hover {
+                background: var(--primary-purple);
+                transform: translateY(-2px);
+            }
+
+            .social-links svg {
+                width: 20px;
+                height: 20px;
+                color: #ffffff;
+            }
+
+            .footer-bottom {
+                text-align: center;
+                padding-top: 28px;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .footer-bottom p {
+                font-size: 0.8125rem;
+                color: var(--gray-400);
+            }
+
+            @media (max-width: 680px) {
+                .topbar-nav .hide-mobile {
+                    display: none;
+                }
+
+                .article-card {
+                    padding: 28px 22px;
+                }
+
+                .post-card {
+                    padding: 24px 20px;
+                }
+
+                .footer-content {
+                    flex-direction: column;
+                    text-align: center;
+                }
+
+                .footer-nav {
+                    justify-content: center;
+                }
+            }
+        </style>
+    	<meta name="generator" content="Hugo 0.170.1">
+</head>
+    <body>
+        <header class="topbar">
+            <div class="container topbar-inner">
+                <a href="/" class="brand">
+                    <img src="/imgs/logo.svg" alt="Steward" width="32" height="32" />
+                    <span>Steward</span>
+                </a>
+                <nav class="topbar-nav" aria-label="Blog navigation">
+                    <a href="/blog/" class="active">Blog</a>
+                    <a href="/#features" class="hide-mobile">Features</a>
+                    <a href="/#pricing" class="hide-mobile">Pricing</a>
+                    <a href="/#pricing" class="btn btn-primary">Start Free Trial</a>
+                </nav>
+            </div>
+        </header>
+
+        
+<section class="blog-hero">
+    <div class="blog-hero-content">
+        <span class="eyebrow">Steward Blog</span>
+        <h1>Updates from Steward</h1>
+        <p>Product announcements, new topics, and notes on building a calmer way to keep up with tech.</p>
+    </div>
+</section>
+
+<main>
+    <div class="container">
+        <div class="posts-list">
+            
+            <article class="post-card">
+                <div class="post-meta">
+                    <span class="badge">Offer</span>
+                    <time datetime="2026-11-24">November 24, 2026</time>
+                    <span>&middot;</span>
+                    <span>2 min read</span>
+                </div>
+                <h2><a href="/blog/black-friday-offer/">Our Black Friday Offer: Start Your 7-Day Free Trial</a></h2>
+                <p class="post-excerpt">This Black Friday, try Steward with a full 7-day free trial — pick your topics, set your schedule, and experience calmer tech news risk-free.</p>
+                <a href="/blog/black-friday-offer/" class="read-more">Read article &rarr;</a>
+            </article>
+            
+            <article class="post-card">
+                <div class="post-meta">
+                    <span class="badge">Product Update</span>
+                    <time datetime="2026-10-27">October 27, 2026</time>
+                    <span>&middot;</span>
+                    <span>2 min read</span>
+                </div>
+                <h2><a href="/blog/more-categories/">Expanding Steward: Seven Curated Tech Categories</a></h2>
+                <p class="post-excerpt">Steward now goes beyond AI news — customize your briefing across seven curated engineering, security, web, startup, and science topics.</p>
+                <a href="/blog/more-categories/" class="read-more">Read article &rarr;</a>
+            </article>
+            
+            <article class="post-card">
+                <div class="post-meta">
+                    <span class="badge">Launch</span>
+                    <time datetime="2026-09-14">September 14, 2026</time>
+                    <span>&middot;</span>
+                    <span>2 min read</span>
+                </div>
+                <h2><a href="/blog/launching-steward/">Introducing Steward: Your AI-Curated News Briefing</a></h2>
+                <p class="post-excerpt">Today we are launching Steward — a focused, AI-curated briefing built to replace hours of feed scrolling with one clear email.</p>
+                <a href="/blog/launching-steward/" class="read-more">Read article &rarr;</a>
+            </article>
+            
+        </div>
+    </div>
+</main>
+
+
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <a href="/" class="footer-logo">
+                        <img src="/imgs/logo.svg" alt="Steward" width="40" height="40" />
+                        <span>Steward</span>
+                    </a>
+                    <nav class="footer-nav" aria-label="Footer navigation">
+                        <a href="/#features">Features</a>
+                        <a href="/#pricing">Pricing</a>
+                        <a href="/preferences/">Manage Preferences</a>
+                        <a href="/blog/">Blog</a>
+                    </nav>
+                    <div class="social-links">
+                        <a href="https://x.com/steward_ok" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/company/steward-focus-briefing" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                <rect x="2" y="9" width="4" height="12" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/stewardai" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>2026 Steward. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,29 @@
+{{ define "main" }}
+<section class="blog-hero">
+    <div class="blog-hero-content">
+        <span class="eyebrow">Steward Blog</span>
+        <h1>Updates from Steward</h1>
+        <p>Product announcements, new topics, and notes on building a calmer way to keep up with tech.</p>
+    </div>
+</section>
+
+<main>
+    <div class="container">
+        <div class="posts-list">
+            {{ range (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
+            <article class="post-card">
+                <div class="post-meta">
+                    {{ with .Params.tag }}<span class="badge">{{ . }}</span>{{ end }}
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+                    <span>&middot;</span>
+                    <span>{{ .ReadingTime }} min read</span>
+                </div>
+                <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                <p class="post-excerpt">{{ .Description }}</p>
+                <a href="{{ .RelPermalink }}" class="read-more">Read article &rarr;</a>
+            </article>
+            {{ end }}
+        </div>
+    </div>
+</main>
+{{ end }}
