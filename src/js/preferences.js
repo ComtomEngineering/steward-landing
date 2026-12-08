@@ -142,6 +142,7 @@ class PreferencesApp {
     this.timezoneSelect = document.getElementById("timezone-select");
     this.weekdaysSection = document.getElementById("weekdays-only-section");
     this.weekdaysToggle = document.getElementById("weekdays-only-toggle");
+    this.includePapersToggle = document.getElementById("include-papers-toggle");
     this.weeklyDaySection = document.getElementById("weekly-day-section");
     this.weeklyDaySelect = document.getElementById("weekly-day-select");
     this.saveBtn = document.getElementById("save-prefs-btn");
@@ -351,6 +352,10 @@ class PreferencesApp {
         depthInput.checked = true;
       }
 
+      if (this.includePapersToggle) {
+        this.includePapersToggle.checked = Boolean(prefs.include_papers);
+      }
+
       if (this.hourSelect) {
         this.hourSelect.value = String(
           prefs.preferred_hour !== undefined ? prefs.preferred_hour : 6,
@@ -458,6 +463,7 @@ class PreferencesApp {
         this.plan === "weekly"
           ? parseInt(this.weeklyDaySelect?.value || "0", 10)
           : 0,
+      include_papers: Boolean(this.includePapersToggle?.checked),
     };
 
     if (this.saveBtn) {
@@ -484,7 +490,11 @@ class PreferencesApp {
         return;
       }
 
-      this.applyPlanVisibility(data.plan, data.preferences || payload);
+      const savedPrefs = data.preferences || payload;
+      if (this.includePapersToggle) {
+        this.includePapersToggle.checked = Boolean(savedPrefs.include_papers);
+      }
+      this.applyPlanVisibility(data.plan, savedPrefs);
       this.setStatus(
         this.editorStatus,
         "Preferences saved! Your next briefing will reflect these settings.",

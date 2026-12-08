@@ -22,6 +22,9 @@ function setupDom() {
         <div id="topics-grid"></div>
         <input type="radio" name="depth" value="quick_scan" />
         <input type="radio" name="depth" value="deep_dive" checked />
+        <div id="include-papers-section">
+          <input id="include-papers-toggle" type="checkbox" />
+        </div>
         <select id="preferred-hour-select"></select>
         <select id="timezone-select"></select>
         <div id="weekdays-only-section">
@@ -106,6 +109,7 @@ describe("PreferencesApp", () => {
           timezone: "America/New_York",
           weekdays_only: true,
           weekly_day: 0,
+          include_papers: true,
         },
         availableTopics: FALLBACK_TOPICS,
       }),
@@ -120,6 +124,7 @@ describe("PreferencesApp", () => {
     );
     expect(document.getElementById("weekdays-only-section").hidden).toBe(false);
     expect(document.getElementById("weekdays-only-toggle").checked).toBe(true);
+    expect(document.getElementById("include-papers-toggle").checked).toBe(true);
     expect(document.getElementById("weekly-day-section").hidden).toBe(true);
   });
 
@@ -167,6 +172,7 @@ describe("PreferencesApp", () => {
             timezone: "UTC",
             weekdays_only: false,
             weekly_day: 0,
+            include_papers: false,
           },
           availableTopics: FALLBACK_TOPICS,
         }),
@@ -184,6 +190,7 @@ describe("PreferencesApp", () => {
             timezone: "UTC",
             weekdays_only: true,
             weekly_day: 0,
+            include_papers: true,
           },
         }),
       });
@@ -197,6 +204,7 @@ describe("PreferencesApp", () => {
       true;
     document.getElementById("preferred-hour-select").value = "8";
     document.getElementById("weekdays-only-toggle").checked = true;
+    document.getElementById("include-papers-toggle").checked = true;
 
     document
       .getElementById("prefs-form")
@@ -218,9 +226,11 @@ describe("PreferencesApp", () => {
           timezone: "UTC",
           weekdays_only: true,
           weekly_day: 0,
+          include_papers: true,
         }),
       }),
     );
+    expect(document.getElementById("include-papers-toggle").checked).toBe(true);
     expect(document.getElementById("editor-status").textContent).toContain(
       "Preferences saved",
     );
