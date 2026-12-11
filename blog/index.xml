@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Tue, 24 Nov 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://steward.comtom.engineering/blog/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Meet Paper Scavenger: Research Papers, Curated for Your Interests</title>
+				<link>https://steward.comtom.engineering/blog/paper-scavenger/</link>
+				<pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://steward.comtom.engineering/blog/paper-scavenger/</guid>
+				<description>&lt;p&gt;Some of the biggest ideas in technology start in research papers long before they make headlines. The catch is that hundreds of new papers appear every day, most are dense, and it takes hours to tell which ones are genuinely worth reading.&lt;/p&gt;&#xA;&lt;p&gt;Today we&amp;rsquo;re introducing &lt;strong&gt;Paper Scavenger&lt;/strong&gt; — a new optional feature that hunts down standout research papers and delivers the best ones right alongside your usual Steward stories.&lt;/p&gt;&#xA;&lt;h2 id=&#34;what-paper-scavenger-does-for-you&#34;&gt;What Paper Scavenger does for you&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Searches around your interests&lt;/strong&gt; — Paper Scavenger only looks for research connected to the topics you already follow in Steward. If you follow AI, security, or science, that&amp;rsquo;s what it brings back — never random papers outside your chosen categories.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Filters out the hype&lt;/strong&gt; — Not every trending paper holds up under a closer look. Before anything reaches your inbox, Steward checks that the work is solid, clearly explained, and backed by real evidence, leaving out vague or overhyped claims.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Summarized for easy reading&lt;/strong&gt; — Every paper comes with a clear label, a concise summary matched to your reading mode (&lt;strong&gt;Quick Scan&lt;/strong&gt; or &lt;strong&gt;Deep Dive&lt;/strong&gt;), and direct links if you want to dive into the full paper. In Deep Dive mode, you also get a quick note highlighting key strengths and caveats.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Balanced, never overwhelming&lt;/strong&gt; — Research papers are mixed lightly into your briefing (at most 30% of an issue), so they complement your regular news instead of taking over.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;entirely-your-choice&#34;&gt;Entirely your choice&lt;/h2&gt;&#xA;&lt;p&gt;Paper Scavenger is &lt;strong&gt;100% optional&lt;/strong&gt; and &lt;strong&gt;off by default&lt;/strong&gt;.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Our Black Friday Offer: Start Your 7-Day Free Trial</title>
 				<link>https://steward.comtom.engineering/blog/black-friday-offer/</link>
